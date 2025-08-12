@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>✗♡✗ Oyunu</title>
+
+  <!-- CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Üst kontroller -->
+  <button id="try-btn" class="try-btn btn btn-primary d-none" onclick="tryGame()">Yeniden Başla</button>
+  <button id="undo-btn" class="try-btn btn btn-secondary d-none" onclick="undoMyMove()">Hamleyi Geri Al</button>
+  <h2 id="turnDisplay"></h2>
+
+  <!-- Particles -->
+  <div id="particles-js"></div>
+
+  <!-- Ana Alan -->
+  <div class="background-container">
+
+    <!-- Chat (solda – oyun başlayınca açılır) -->
+    <div id="chatContainer" class="white-box d-none">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <div class="d-flex gap-2 align-items-center">
+          <label class="me-2 mb-0 small text-muted">Mesaj alanı</label>
+          <select id="chatScope" class="form-select form-select-sm" style="max-width:160px">
+            <option value="all" selected>Genel</option>
+            <option value="team">Takım</option>
+          </select>
+        </div>
+        <span id="teamLabel" class="badge bg-secondary d-none"></span>
+      </div>
+
+      <div id="chatLog" class="chat-log border rounded p-2 mb-2" style="background-color: #fbfbfb; color: black;"></div>
+      
+
+      <form id="chatForm" class="d-flex gap-2">
+        <input id="chatInput" class="form-control" placeholder="Mesaj yaz..." />
+        <button class="btn btn-primary" type="submit">Gönder</button>
+      </form>
+    </div>
+
+    <!-- Lobi kutusu (oyun başlamadan görünür) -->
+    <div id="loginContainer" class="white-box lobby-box">
+      <h4 class="lobby-title">✗♡✗ Oyunu</h4>
+      <button class="center-button" data-bs-toggle="modal" data-bs-target="#gameModal">Oyuna Başlayın</button>
+      <h4 class="waiting-text d-none">Eşleşme bekleniyor...</h4>
+    </div>
+
+    <!-- Oyun alanı (başlayınca görünür) -->
+    <div id="gameContainer" class="white-box game-box d-none"><!-- JS tahta buraya --></div>
+  </div>
+
+  <!-- Oyun ayarları modal -->
+  <div class="modal fade" id="gameModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body">
+          <h5 class="text-center mb-3">Oyun Ayarları</h5>
+
+          <label class="form-label">İsmin</label>
+          <input type="text" id="player1" class="form-control mb-3" placeholder="Oyuncu İsmi" />
+
+          <label class="form-label">Mod</label>
+          <select id="mode" class="form-select mb-3">
+            <option value="1v1" selected>1v1</option>
+            <option value="2v2">2v2 (rastgele takımlar)</option>
+          </select>
+
+          <label class="form-label">Tahta Boyutu</label>
+          <select id="boardSize" class="form-select mb-3">
+            <option value="3">3x3</option><option value="4">4x4</option>
+            <option value="5">5x5</option><option value="6">6x6</option>
+            <option value="7">7x7</option><option value="8">8x8</option>
+            <option value="9">9x9</option>
+          </select>
+
+          <div id="errorMsg" class="text-danger mb-2" style="display:none;">Lütfen ismini gir</div>
+
+          <div class="d-flex gap-2 justify-content-center">
+            <button id="startGame" class="btn btn-danger">Oyuna Git</button>
+            <button class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bitti modal -->
+  <div class="modal fade" id="dsds" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body text-center">
+          Oyun Bitti
+          <p class="mt-2">Kazanan 🏆 : <span id="winnerName"></span></p>
+          <button class="btn try-btn2" onclick="tryGame()">Yeniden Başla</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hata modal -->
+  <div class="modal fade" id="errorModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="background-color: hsl(0, 0%, 96%);">
+        <div class="modal-body text-center">⚠️ Bu kutu zaten dolu! Başka bir kutu seçin.</div>
+        <div class="modal-footer justify-content-center">
+          <button type="button" class="btn pembe-button" data-bs-dismiss="modal">Tamam</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <audio id="winSound" src="xox/public/a.mp3" preload="auto"></audio>
+  <audio id="winSound" src="a.mp3" preload="auto"></audio>
+  
+  <script src="script.js"></script>
+  
+</body>
+</html>

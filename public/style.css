@@ -1,0 +1,174 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: Arial, sans-serif;
+  background-color: hsla(354, 94%, 35%, 0.19);
+}
+
+/* Particles zemin */
+#particles-js {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.8;
+}
+
+/* Üstteki turn yazısı ve kontrol butonları */
+#turnDisplay{
+  position: relative;
+  z-index: 2;
+  color: white;
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+  margin: 12px 0 0;
+}
+
+.try-btn{
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 3;
+}
+#undo-btn{ right: 180px; }
+
+/* Ana alan: solda chat, ortada lobi/oyun */
+.background-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Üstten hizala */
+  margin-top: 80px; /* Kutuyu aşağı kaydır */
+  height: auto;
+  position: fixed;
+  width: 100%;
+  z-index: 2;
+}
+
+/* Kart görünümü */
+.white-box {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+}
+
+/* Chat solda sabit genişlik */
+#chatContainer {
+  width: 320px;
+}
+
+/* Chat log görünümü */
+.chat-log{
+  height: 200px;
+  overflow: auto;
+  background: hsl(0, 45%, 71%);
+  color: #eee;
+  background-color: transparent;
+}
+
+.lobby-box{
+  min-width: 340px;
+  text-align: center;
+}
+.lobby-title{
+  color:#ff2d6f; padding:10px 0; font-size: clamp(20px, 3vw, 28px);
+}
+.center-button{
+  background-color: #ff4f8b;
+  border: none;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+.center-button:hover{ background-color:#2dffc0; color:#222; }
+.waiting-text{ color:#ff2d6f; padding:10px 0; }
+
+/* Oyun alanı sağda genişlesin */
+#gameContainer{
+  flex: 1;
+  min-height: 520px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: none;
+}
+#gameContainer .board {
+  background: white; 
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+/* Modallar/renkler ufak uyumlar */
+.modal-backdrop.show { background-color: pink; opacity: 1; }
+.pembe-button{ background:#af4c77; color:#fff; }
+.pembe-button:hover{ background:#86cc00; color:#fff; }
+.try-btn2{ background:#ff4f8b; color:#fff; }
+.try-btn2:hover{ background:#ffd9c2; color:#222; }
+
+/* Basit responsive: mobilde dikey akış */
+@media (max-width: 992px){
+  .background-container{
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+
+#chatContainer {
+  background: white;
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px; 
+  margin: 0; 
+}
+
+#chatLog {
+  
+  height: 200px;
+  background: #0e0e0e;
+  color: white;
+  overflow-y: auto;
+  border-radius: 5px;
+  padding: 8px;
+}
+
+#chatForm {
+  margin: 0; 
+}
+}
+
+.background-container {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+/* Chat kutusu */
+.chat-box {
+  width: 250px;
+  padding: 10px;
+}
+
+/* Oyun kutusu — genişliği otomatik */
+.game-box {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  width: 0;
+   background-color: transparent !important;
+   height: 0;
+}
+
